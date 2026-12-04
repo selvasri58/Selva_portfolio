@@ -1,6 +1,7 @@
 import { projects } from '@/lib/projects';
 import { ProjectFilter } from '@/components/project-filter';
 
+
 export default function ProjectsPage() {
   return (
     <main className="inner-page">
