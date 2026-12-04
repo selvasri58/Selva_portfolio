@@ -1978,3 +1978,212 @@ body,
     transform: none;
   }
 }
+
+/* CASE STUDY — LAYOUT CORRECTION */
+
+.case-content {
+  width: 100%;
+  max-width: none;
+  gap: 58px;
+  margin: 0;
+}
+
+.case-section {
+  width: 100%;
+  max-width: none;
+  padding-top: 24px;
+  margin: 0;
+}
+
+.case-section h2 {
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.case-body {
+  max-width: 1000px;
+  font-size: 21px;
+  line-height: 1.85;
+}
+
+.engineering-grid {
+  margin-top: 30px;
+  gap: 18px;
+}
+
+.engineering-card {
+  min-height: 190px;
+  padding: 30px;
+}
+
+.engineering-card h3 {
+  font-size: 23px;
+}
+
+.engineering-card p,
+.reliability-item p {
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+/* Make the workflow look like a connected system diagram */
+
+.architecture-flow {
+  position: relative;
+  max-width: 1000px;
+  margin-top: 36px;
+  padding-left: 28px;
+  border: 0;
+}
+
+.architecture-flow::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--case-accent),
+    color-mix(in srgb, var(--case-accent) 10%, transparent)
+  );
+}
+
+.architecture-node {
+  display: grid;
+  grid-template-columns: 52px 1fr 30px;
+  gap: 18px;
+  margin: 0 0 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.architecture-node::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--case-accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateY(-50%);
+}
+
+.architecture-node:hover {
+  padding-left: 24px;
+  transform: translateX(7px);
+  border-color: var(--case-accent);
+  box-shadow: 0 8px 30px var(--case-glow);
+}
+
+.architecture-node-content strong {
+  font-size: 19px;
+}
+
+.architecture-node-content span {
+  font-size: 11px;
+}
+
+.architecture-node-number {
+  font-size: 16px;
+}
+
+.case-limitations {
+  max-width: 1000px;
+}
+
+@media (max-width: 700px) {
+  .case-content {
+    gap: 44px;
+  }
+
+  .case-section h2 {
+    font-size: 42px;
+  }
+
+  .case-body {
+    font-size: 17px;
+  }
+
+  .engineering-card p,
+  .reliability-item p {
+    font-size: 16px;
+  }
+
+  .architecture-node {
+    grid-template-columns: 35px 1fr 20px;
+    padding: 18px 14px;
+  }
+
+  .architecture-node-content strong {
+    font-size: 16px;
+  }
+}
+
+/* REAL SCROLL-TRIGGERED ANIMATIONS */
+
+.case-section,
+.case-overview-grid,
+.case-next,
+.engineering-card,
+.architecture-node,
+.reliability-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.case-section.is-visible,
+.case-overview-grid.is-visible,
+.case-next.is-visible,
+.engineering-card.is-visible,
+.architecture-node.is-visible,
+.reliability-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.engineering-card:nth-child(2),
+.architecture-node:nth-child(2),
+.reliability-item:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.engineering-card:nth-child(3),
+.architecture-node:nth-child(3),
+.reliability-item:nth-child(3) {
+  transition-delay: 150ms;
+}
+
+.engineering-card:nth-child(4),
+.architecture-node:nth-child(4),
+.reliability-item:nth-child(4) {
+  transition-delay: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-section,
+  .case-overview-grid,
+  .case-next,
+  .engineering-card,
+  .architecture-node,
+  .reliability-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
