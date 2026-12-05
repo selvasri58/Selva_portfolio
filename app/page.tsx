@@ -394,7 +394,7 @@ export default function Home() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/selva-sri-46202225b"
+            href="https://www.linkedin.com/in/selvasri-k-46202225b"
             target="_blank"
             rel="noreferrer"
           >
